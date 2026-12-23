@@ -4,6 +4,8 @@ import { DIST, REPO_URL, SITE, SITE_URL, SIZES, at, identifier } from './shared.
 
 const brands = JSON.parse(fs.readFileSync(path.join(DIST, 'brands.json'), 'utf8'));
 const contours = brands.filter((brand) => brand.mono).length;
+const DEFAULT_SIZE = 192;
+const COMMON_SIZES = [16, 24, 32, 48, 64, 128, 192, 256, 512];
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const outbound = (host, content) => `https://${host}/?utm_source=car-logos&amp;utm_content=${content}`;
 
@@ -77,9 +79,9 @@ const brandPage = (brand) => {
     ];
     return `<tr><th scope="row">${label}</th><td>${links.join('')}</td></tr>`;
   };
-  const url = `${SITE_URL}${svg ? `svg/${slug}.svg` : `webp/m/${slug}.webp`}`;
+  const url = `${SITE_URL}${svg ? `svg/${slug}.svg` : `webp/l/${slug}.webp`}`;
   const id = identifier(slug);
-  const component = svg || mono ? `<h2>React and React Native</h2>${code(`import { CarLogo } from 'car-logos/react';\nimport { ${id} } from 'car-logos/logos/${slug}';\n\n<CarLogo logo={${id}} size={48}${svg ? '' : ' variant="mono"'} />`)}` : '';
+  const component = svg || mono ? `<h2>React and React Native</h2>${code(`import { CarLogo } from 'car-logos/react';\nimport { ${id} } from 'car-logos/logos/${slug}';\n\n<CarLogo logo={${id}} size={${DEFAULT_SIZE}}${svg ? '' : ' variant="mono"'} />`)}` : '';
   const formats = svg ? 'SVG, PNG and WebP' : 'PNG and WebP';
   return page({
     title: `${name} logo: ${formats}${mono ? ', colour and black and white' : ''}`,
@@ -89,11 +91,17 @@ const brandPage = (brand) => {
     image: `png/l/${slug}.png`,
     body: `<h1>${escape(name)} logo</h1>
 <p class="lead">Square, transparent ${formats}.${aliases.length ? ` Also found as ${escape(aliases.join(', '))}.` : ''}</p>
-<div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><img src="../../webp/l/${file}.webp" width="220" height="220" alt="${escape(name)} logo, ${label.toLowerCase()}"><p>${label}</p></div>`).join('')}</div>
+<div class="sizer" hidden>
+<label for="size">Size</label>
+<input id="size" type="range" min="16" max="512" step="8" value="${DEFAULT_SIZE}">
+<output for="size">${DEFAULT_SIZE} px</output>
+<div class="toggle" role="group" aria-label="Common sizes">${COMMON_SIZES.map((px) => `<button type="button" value="${px}" aria-pressed="${px === DEFAULT_SIZE}">${px}</button>`).join('')}</div>
+</div>
+<div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><div class="stage"><img src="../../webp/l/${file}.webp" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" data-file="${file}"${tone !== 'color' || svg ? ' data-svg' : ''} alt="${escape(name)} logo, ${label.toLowerCase()}"></div><p>${label}</p><button type="button" class="save" hidden>Download PNG</button></div>`).join('')}</div>
 <h2>Download</h2>
 <div class="scroll"><table>${tones.map(row).join('')}</table></div>
 <h2>Direct URL</h2>
-${code(`<img src="${url}" width="64" height="64" alt="${name}">`)}
+${code(`<img src="${url}" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" alt="${name}">`)}
 ${component}
 <h2>Copy into your project</h2>
 ${code(`npx car-logos add ${slug}`)}

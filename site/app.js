@@ -41,3 +41,62 @@ for (const button of document.querySelectorAll('.code button'))
     button.textContent = 'Copied';
     setTimeout(() => (button.textContent = 'Copy'), 1500);
   });
+
+const sizer = document.querySelector('.sizer');
+
+if (sizer) {
+  const slider = sizer.querySelector('input');
+  const label = sizer.querySelector('output');
+  const presets = [...sizer.querySelectorAll('button')];
+  const images = [...document.querySelectorAll('.preview img')];
+  const saves = [...document.querySelectorAll('.save')];
+  const snippets = [...document.querySelectorAll('.code code')].map((element) => ({ element, text: element.textContent }));
+  const RETINA = 2;
+
+  const sourceFor = (image, px) => {
+    if ('svg' in image.dataset) return `svg/${image.dataset.file}.svg`;
+    const folder = px * RETINA <= 64 ? 's' : px * RETINA <= 192 ? 'm' : 'l';
+    return `webp/${folder}/${image.dataset.file}.webp`;
+  };
+
+  const resize = (px) => {
+    slider.value = px;
+    label.textContent = `${px} px`;
+    document.querySelector('.previews').style.setProperty('--size', `${px}px`);
+    presets.forEach((preset) => preset.setAttribute('aria-pressed', String(Number(preset.value) === px)));
+    for (const image of images) {
+      image.width = px;
+      image.height = px;
+      const source = `../../${sourceFor(image, px)}`;
+      if (image.getAttribute('src') !== source) image.src = source;
+    }
+    for (const save of saves) save.textContent = `Download PNG ${px} px`;
+    for (const { element, text } of snippets)
+      element.textContent = text
+        .replace(/(webp|svg)\/(?:[sml]\/)?[\w-]+\.(webp|svg)/, sourceFor(images[0], px))
+        .replace(/(width|height)="\d+"/g, `$1="${px}"`)
+        .replace(/size=\{\d+\}/, `size={${px}}`);
+  };
+
+  const save = async (image) => {
+    const px = Number(slider.value);
+    const { file } = image.dataset;
+    const original = new Image();
+    original.src = `../../png/l/${file}.png`;
+    await original.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: px, height: px });
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(original, 0, 0, px, px);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${file}-${px}.png` });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
+  slider.addEventListener('input', () => resize(Number(slider.value)));
+  presets.forEach((preset) => preset.addEventListener('click', () => resize(Number(preset.value))));
+  saves.forEach((button, i) => button.addEventListener('click', () => save(images[i])));
+  [sizer, ...saves].forEach((element) => (element.hidden = false));
+  resize(Number(slider.value));
+}

@@ -88,11 +88,13 @@ export const normalizeMono = async (source, slug) => {
     throw new Error('The contour must be plain filled paths. Convert shapes and strokes to paths first.');
   const before = await alphaOf(svg);
   const ink = before.reduce((sum, value) => sum + value, 0);
+  let best = { difference: Infinity };
   for (const path of [() => paths.join(' '), () => paths.map(alternateWinding).join(' ')]) {
     const flat = tidy(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CANVAS} ${CANVAS}"><path d="${path()}"/></svg>`, slug);
     const after = await alphaOf(flat);
     const difference = before.reduce((sum, value, i) => sum + Math.abs(value - after[i]), 0) / ink;
-    if (difference < TOLERANCE) return `${flat.replace('<svg ', '<svg fill="currentColor" ')}\n`;
+    if (difference < best.difference) best = { difference, flat };
   }
+  if (best.difference < TOLERANCE) return `${best.flat.replace('<svg ', '<svg fill="currentColor" ')}\n`;
   throw new Error('The contour fills in when flattened. Union the shapes into one path with the nonzero fill rule.');
 };
