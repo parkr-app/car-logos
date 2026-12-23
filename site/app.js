@@ -50,7 +50,9 @@ if (sizer) {
   const presets = [...sizer.querySelectorAll('button')];
   const images = [...document.querySelectorAll('.preview img')];
   const saves = [...document.querySelectorAll('.save')];
-  const snippets = [...document.querySelectorAll('.code code')].map((element) => ({ element, text: element.textContent }));
+  const sizes = [...document.querySelectorAll('[data-role="size"]')];
+  const urls = [...document.querySelectorAll('[data-role="url"]')];
+  const siteUrl = document.querySelector('meta[property="og:url"]').content.replace(/brands\/.*/, '');
   const RETINA = 2;
 
   const sourceFor = (image, px) => {
@@ -71,11 +73,8 @@ if (sizer) {
       if (image.getAttribute('src') !== source) image.src = source;
     }
     for (const save of saves) save.textContent = `Download PNG ${px} px`;
-    for (const { element, text } of snippets)
-      element.textContent = text
-        .replace(/(webp|svg)\/(?:[sml]\/)?[\w-]+\.(webp|svg)/, sourceFor(images[0], px))
-        .replace(/(width|height)="\d+"/g, `$1="${px}"`)
-        .replace(/size=\{\d+\}/, `size={${px}}`);
+    for (const size of sizes) size.textContent = size.textContent.startsWith('"') ? `"${px}"` : px;
+    for (const url of urls) url.textContent = `"${siteUrl}${sourceFor(images[0], px)}"`;
   };
 
   const save = async (image) => {

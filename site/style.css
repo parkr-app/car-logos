@@ -14,7 +14,6 @@ a { color: inherit; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
 .top a { text-decoration: none; }
 .brand { font-weight: 700; }
-.brand::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--accent); border: 2px solid var(--ink); vertical-align: -1px; }
 .top nav a { margin-left: 18px; color: var(--muted); }
 .top nav a:hover { color: var(--ink); }
 h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 34px 0 12px; }
@@ -60,5 +59,10 @@ th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--li
 td a { margin-right: 12px; }
 .code { position: relative; margin: 10px 0; }
 pre { margin: 0; padding: 14px 84px 14px 16px; overflow-x: auto; background: var(--ink); color: #f3f3f0; border-radius: 10px; font-size: 14px; }
+.t-tag { color: #7cc7ff; }
+.t-attr { color: #cbb2ff; }
+.t-string { color: #a9e07a; }
+.t-keyword { color: #ff9bb0; }
+.t-number { color: #ffbd6e; }
 .code button { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 7px; padding: 6px 12px; font: 600 13px/1.3 system-ui, sans-serif; background: var(--accent); cursor: pointer; }
 footer { margin: 60px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }

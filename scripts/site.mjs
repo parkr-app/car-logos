@@ -44,7 +44,25 @@ const promo = (content) => `<section class="promo" aria-label="Scanner SDKs by P
 <a href="${outbound('alpr.parkr.app', content)}"><strong>License plate scanner SDK</strong><span>Read plates from 65 countries on iOS and Android, fully offline.</span></a>
 </section>`;
 
-const code = (text) => `<div class="code"><pre><code>${escape(text)}</code></pre><button type="button">Copy</button></div>`;
+const TOKENS = /(?<string>"[^"]*"|'[^']*')|(?<tag><\/?[A-Za-z]\w*|\/?>)|(?<keyword>\b(?:import|from|npx)\b)|(?<attr>[\w-]+(?==))|(?<number>(?<=\{)\d+(?=\}))/g;
+
+const roleOf = (value) => {
+  if (value.replaceAll('"', '') === String(DEFAULT_SIZE)) return ' data-role="size"';
+  return value.startsWith(`"${SITE_URL}`) ? ' data-role="url"' : '';
+};
+
+const highlight = (text) => {
+  let end = 0;
+  let html = '';
+  for (const match of text.matchAll(TOKENS)) {
+    const [kind, value] = Object.entries(match.groups).find(([, group]) => group !== undefined);
+    html += `${escape(text.slice(end, match.index))}<span class="t-${kind}"${roleOf(value)}>${escape(value)}</span>`;
+    end = match.index + value.length;
+  }
+  return html + escape(text.slice(end));
+};
+
+const code = (text) => `<div class="code"><pre><code>${highlight(text)}</code></pre><button type="button">Copy</button></div>`;
 
 const tile = ({ slug, name, aliases, mono }) =>
   `<a class="tile" href="brands/${slug}/" data-slug="${slug}" data-search="${escape([name, slug, ...aliases].join(' '))}"${mono ? ' data-mono' : ''}><img src="webp/m/${slug}.webp" width="84" height="84" loading="lazy" alt="${escape(name)} logo"><span>${escape(name)}</span></a>`;
