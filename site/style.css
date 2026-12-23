@@ -1,0 +1,54 @@
+:root {
+  --ink: #111214;
+  --muted: #5c6068;
+  --line: #e3e4e8;
+  --page: #f5f5f3;
+  --tile: #fff;
+  --accent: #ffd60a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+.top a { text-decoration: none; }
+.brand { font-weight: 700; }
+.brand::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--accent); border: 2px solid var(--ink); vertical-align: -1px; }
+.top nav a { margin-left: 18px; color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 34px 0 12px; }
+h2 { font-size: 22px; letter-spacing: -0.01em; margin: 44px 0 12px; }
+.lead { max-width: 640px; font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+.tools { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; background: var(--page); }
+input[type="search"] { flex: 1 1 240px; min-width: 0; padding: 12px 14px; font: inherit; border: 1px solid #c9cbd1; border-radius: 10px; background: #fff; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 1px var(--ink); }
+.toggle { display: flex; border: 1px solid #c9cbd1; border-radius: 10px; overflow: hidden; background: #fff; }
+.toggle button { border: 0; padding: 0 16px; min-height: 44px; font: inherit; background: none; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.count { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.tile { display: block; padding: 14px 10px 10px; text-align: center; text-decoration: none; background: var(--tile); border: 1px solid var(--line); border-radius: 12px; }
+.tile:hover { border-color: var(--ink); }
+.tile img { display: block; width: 84px; height: 84px; margin: 0 auto 8px; }
+.tile span { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile[hidden] { display: none; }
+[data-variant="white"] .tile { background: #17181b; color: #fff; border-color: #17181b; }
+.promo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 26px 0; }
+.promo a { display: block; padding: 20px; border-radius: 14px; text-decoration: none; background: var(--ink); color: #fff; }
+.promo a:hover { background: #26282d; }
+.promo strong { display: block; font-size: 18px; color: var(--accent); }
+.promo span { color: #d2d4d9; }
+.previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.preview { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; text-align: center; }
+.preview img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; }
+.preview.white { background: #17181b; color: #fff; }
+.preview p { margin: 8px 0 0; font-size: 14px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td a { margin-right: 12px; }
+.code { position: relative; margin: 10px 0; }
+pre { margin: 0; padding: 14px 84px 14px 16px; overflow-x: auto; background: var(--ink); color: #f3f3f0; border-radius: 10px; font-size: 14px; }
+.code button { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 7px; padding: 6px 12px; font: 600 13px/1.3 system-ui, sans-serif; background: var(--accent); cursor: pointer; }
+footer { margin: 60px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }

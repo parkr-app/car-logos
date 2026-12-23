@@ -1,0 +1,120 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { DIST, REPO_URL, SITE, SITE_URL, SIZES, at, identifier } from './shared.mjs';
+
+const brands = JSON.parse(fs.readFileSync(path.join(DIST, 'brands.json'), 'utf8'));
+const contours = brands.filter((brand) => brand.mono).length;
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const outbound = (host, content) => `https://${host}/?utm_source=car-logos&amp;utm_content=${content}`;
+
+const page = ({ title, description, canonical, root, body, image }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)}</title>
+<meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${SITE_URL}${canonical}">
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:url" content="${SITE_URL}${canonical}">
+<meta property="og:image" content="${SITE_URL}${image}">
+<link rel="icon" href="${root}icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}style.css">
+<script src="${root}app.js" type="module"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="${root}">car-logos</a><nav><a href="${REPO_URL}#readme">Docs</a><a href="${REPO_URL}/blob/main/CONTRIBUTING.md">Add a logo</a><a href="${REPO_URL}">GitHub</a></nav></header>
+<main>
+${body}
+</main>
+<footer>
+<p>Made by <a href="${outbound('alpr.parkr.app', 'footer')}">Parkr</a>. Code is MIT licensed. The logos are trademarks of their owners, shown for identification only. Using them does not imply endorsement. <a href="${REPO_URL}/issues/new?template=removal.yml">Request a change or removal</a>.</p>
+</footer>
+</div>
+</body>
+</html>
+`;
+
+const promo = (content) => `<section class="promo" aria-label="Scanner SDKs by Parkr">
+<a href="${outbound('vin.parkr.app', content)}"><strong>VIN scanner SDK</strong><span>Scan a VIN with the camera, get the make, then show its logo. Runs on the device.</span></a>
+<a href="${outbound('alpr.parkr.app', content)}"><strong>License plate scanner SDK</strong><span>Read plates from 65 countries on iOS and Android, fully offline.</span></a>
+</section>`;
+
+const code = (text) => `<div class="code"><pre><code>${escape(text)}</code></pre><button type="button">Copy</button></div>`;
+
+const tile = ({ slug, name, aliases, mono }) =>
+  `<a class="tile" href="brands/${slug}/" data-slug="${slug}" data-search="${escape([name, slug, ...aliases].join(' '))}"${mono ? ' data-mono' : ''}><img src="webp/m/${slug}.webp" width="84" height="84" loading="lazy" alt="${escape(name)} logo"><span>${escape(name)}</span></a>`;
+
+const home = page({
+  title: `Car logos: ${brands.length} car brand logos as SVG, PNG, WebP and font`,
+  description: `Free library of ${brands.length} square car brand logos in colour and black and white. Direct URLs, npm package for JavaScript, React and React Native.`,
+  canonical: '',
+  root: './',
+  image: 'png/l/tesla.png',
+  body: `<h1>${brands.length} car logos,<br>all the same square</h1>
+<p class="lead">Colour and black and white contours, as SVG, PNG, WebP and an icon font. Link to them directly or import only the brands you need.</p>
+<div class="tools">
+<input type="search" placeholder="Search Tesla, Volvo, VW" aria-label="Search car brands">
+<div class="toggle" role="group" aria-label="Variant"><button type="button" value="color" aria-pressed="true">Colour</button><button type="button" value="black" aria-pressed="false">Black</button><button type="button" value="white" aria-pressed="false">White</button></div>
+</div>
+<p class="count" aria-live="polite">${brands.length} logos</p>
+<p class="missing" hidden>That brand is missing. <a href="${REPO_URL}/issues/new?template=missing-brand.yml">Request it</a> or <a href="${REPO_URL}/blob/main/CONTRIBUTING.md">add it yourself</a>.</p>
+<div class="grid" data-variant="color">
+${brands.map(tile).join('\n')}
+</div>
+${promo('home')}`,
+});
+
+const brandPage = (brand) => {
+  const { slug, name, svg, mono, aliases } = brand;
+  const tones = [['Colour', slug, 'color'], ...(mono ? [['Black', `${slug}-black`, 'black'], ['White', `${slug}-white`, 'white']] : [])];
+  const row = ([label, file, tone]) => {
+    const links = [
+      ...(tone !== 'color' || svg ? [`<a href="../../svg/${file}.svg">SVG</a>`] : []),
+      ...['png', 'webp'].flatMap((format) => Object.entries(SIZES).map(([size, px]) => `<a href="../../${format}/${size}/${file}.${format}">${format.toUpperCase()} ${px}</a>`)),
+    ];
+    return `<tr><th scope="row">${label}</th><td>${links.join('')}</td></tr>`;
+  };
+  const url = `${SITE_URL}${svg ? `svg/${slug}.svg` : `webp/m/${slug}.webp`}`;
+  const id = identifier(slug);
+  const component = svg || mono ? `<h2>React and React Native</h2>${code(`import { CarLogo } from 'car-logos/react';\nimport { ${id} } from 'car-logos/logos/${slug}';\n\n<CarLogo logo={${id}} size={48}${svg ? '' : ' variant="mono"'} />`)}` : '';
+  const formats = svg ? 'SVG, PNG and WebP' : 'PNG and WebP';
+  return page({
+    title: `${name} logo: ${formats}${mono ? ', colour and black and white' : ''}`,
+    description: `Download the ${name} logo as square, transparent ${formats}${mono ? ', in colour, black or white' : ''}. Direct URLs and code for JavaScript, React and React Native.`,
+    canonical: `brands/${slug}/`,
+    root: '../../',
+    image: `png/l/${slug}.png`,
+    body: `<h1>${escape(name)} logo</h1>
+<p class="lead">Square, transparent ${formats}.${aliases.length ? ` Also found as ${escape(aliases.join(', '))}.` : ''}</p>
+<div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><img src="../../webp/l/${file}.webp" width="220" height="220" alt="${escape(name)} logo, ${label.toLowerCase()}"><p>${label}</p></div>`).join('')}</div>
+<h2>Download</h2>
+<div class="scroll"><table>${tones.map(row).join('')}</table></div>
+<h2>Direct URL</h2>
+${code(`<img src="${url}" width="64" height="64" alt="${name}">`)}
+${component}
+<h2>Copy into your project</h2>
+${code(`npx car-logos add ${slug}`)}
+${mono ? `<h2>Icon font</h2>${code(`<i class="cl cl-${slug}"></i>`)}` : ''}
+${promo('brand')}
+<p><a href="../../">All ${brands.length} logos</a></p>`,
+  });
+};
+
+const write = (file, content) => {
+  fs.mkdirSync(path.dirname(path.join(SITE, file)), { recursive: true });
+  fs.writeFileSync(path.join(SITE, file), content);
+};
+
+fs.rmSync(SITE, { recursive: true, force: true });
+fs.mkdirSync(SITE);
+for (const item of ['svg', 'png', 'webp', 'font', 'brands.json']) fs.cpSync(path.join(DIST, item), path.join(SITE, item), { recursive: true });
+fs.cpSync(at('site'), SITE, { recursive: true });
+write('index.html', home);
+for (const brand of brands) write(`brands/${brand.slug}/index.html`, brandPage(brand));
+write('.nojekyll', '');
+const urls = ['', ...brands.map(({ slug }) => `brands/${slug}/`)].map((url) => `<url><loc>${SITE_URL}${url}</loc></url>`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>\n`);
+console.log(`Site ready: ${brands.length} brand pages, ${contours} with contours`);

@@ -1,0 +1,124 @@
+{
+  "name": "car-logos",
+  "version": "0.1.0",
+  "description": "430+ car brand logos as square SVG, PNG, WebP and an icon font. Tree-shakable, for JavaScript, TypeScript, Node.js, React and React Native.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "bin": {
+    "car-logos": "bin/car-logos.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./brands": {
+      "types": "./dist/brands.d.ts",
+      "default": "./dist/brands.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native.d.ts",
+      "default": "./dist/react-native.js"
+    },
+    "./logos/*": {
+      "types": "./dist/logos/*.d.ts",
+      "default": "./dist/logos/*.js"
+    },
+    "./svg/*": "./dist/svg/*",
+    "./png/*": "./dist/png/*",
+    "./webp/*": "./dist/webp/*",
+    "./font/*": "./dist/font/*",
+    "./brands.json": "./dist/brands.json",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "add": "node scripts/add.mjs",
+    "site": "npm run build && node scripts/site.mjs",
+    "test": "node --test --test-concurrency=4 \"test/*.test.mjs\"",
+    "prepare": "npm run build",
+    "pages": "node scripts/site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-native-svg": ">=13",
+    "subset-font": ">=2"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    },
+    "subset-font": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "car",
+    "logo",
+    "logos",
+    "car-logos",
+    "car-brands",
+    "car-brand-logos",
+    "automotive",
+    "vehicle",
+    "svg",
+    "png",
+    "webp",
+    "icons",
+    "icon-font",
+    "react",
+    "react-native",
+    "expo",
+    "tesla",
+    "volvo",
+    "bmw",
+    "vin",
+    "license-plate"
+  ],
+  "homepage": "https://parkr-app.github.io/car-logos/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parkr-app/car-logos.git"
+  },
+  "bugs": "https://github.com/parkr-app/car-logos/issues",
+  "author": "Bileier AS <post@parkr.app> (https://alpr.parkr.app)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
+    "potrace": "^2.1.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "svg-path-commander": "^2.4.4",
+    "svg2ttf": "^6.1.0",
+    "svgicons2svgfont": "^16.0.0",
+    "svgo": "^4.1.0",
+    "svgpath": "^2.7.3",
+    "typescript": "^7.1.2",
+    "wawoff2": "^2.0.1"
+  }
+}

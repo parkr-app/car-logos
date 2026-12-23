@@ -1,0 +1,18 @@
+name: Trademark owner request
+description: You represent a brand and want its logo changed or removed
+title: "Brand request: "
+labels: ["brand request"]
+body:
+  - type: input
+    id: brand
+    attributes:
+      label: Brand name
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should change?
+      description: You can also write to post@parkr.app
+    validations:
+      required: true

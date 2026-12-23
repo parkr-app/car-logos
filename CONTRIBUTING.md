@@ -1,0 +1,63 @@
+# Add or fix a car logo
+
+You need Node.js 20 or newer. One command does the resizing, cleaning, contour and metadata.
+
+## Add a missing brand
+
+1. Fork and clone the repository, then install:
+
+   ```sh
+   npm install --ignore-scripts
+   ```
+
+2. Find the logo. In order of preference: the brand's press or media page, [Wikimedia Commons](https://commons.wikimedia.org), another source you can link to. A real SVG is best. A transparent PNG of 512 px or larger also works.
+
+3. Add it:
+
+   ```sh
+   npm run add -- "Rimac" --svg ~/Downloads/rimac.svg --source https://www.rimac-automobili.com/media --country HR
+   ```
+
+   This trims the logo, centres it on the 512 × 512 square, draws the black and white contour and updates `brands.json`.
+
+4. Look at `logos/color/rimac.svg` and `logos/mono/rimac.svg`. If the contour lost parts of the logo, run the command again with another tracing mode, or bring your own contour:
+
+   | Option | Use it when |
+   | --- | --- |
+   | `--trace auto` | Default. Dark parts become ink |
+   | `--trace light` | Pale or colourful parts went missing |
+   | `--trace silhouette` | The logo is chrome or has gradients, and its holes are transparent |
+   | `--mono contour.svg` | You have a proper one-colour version |
+   | `--trace off` | None of them look right. The brand then ships in colour only |
+
+5. Check and open a pull request:
+
+   ```sh
+   npm run build && npm test
+   ```
+
+## Improve an existing brand
+
+Run the same command with the same name. For example, replace a bitmap with a vector:
+
+```sh
+npm run add -- "NIO" --svg nio.svg --source https://www.nio.com/media
+```
+
+Most brands have a colour logo only as PNG and WebP. Turning one into a colour SVG is the most useful thing you can do.
+
+## Wanted
+
+**Missing brands**, where we only found tiny images: Auburn, Berkeley, Bristol, Brooke, Cisitalia, Cole, Elva, Gillet, Intermeccanica, Mastretta, MEV, Omoda, OSCA, Panhard, SEV, Singer, Ultima, Venturi, ZAP.
+
+**Missing contours**: Aurus, BharatBenz, Borgward, Dartz, DeSoto, Elfin, Englon, Franklin, Gumpert, Haval, HSV, IC Bus, International, Italdesign, JAC, Kaiser, Keating, Laraki, Lister, Lobini, Luxgen, Mazzanti, Puritalia, Radical, Toyota Crown, Tucker, Wartburg, Zinoro.
+
+**Missing colour SVG**: run `npx car-logos list` and pick any brand without `svg`.
+
+## Rules
+
+- Use the brand's current logo, or the last one if the brand no longer exists.
+- Do not redesign, recolour or combine logos. Leave out slogans.
+- Slugs and font codepoints never change, because people link to them.
+- No bitmaps inside SVG files.
+- Never edit `dist`, it is generated.

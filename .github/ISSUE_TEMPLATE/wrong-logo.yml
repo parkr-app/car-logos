@@ -1,0 +1,17 @@
+name: Wrong or outdated logo
+description: A logo is wrong, old or badly drawn
+title: "Fix: "
+labels: ["fix logo"]
+body:
+  - type: input
+    id: brand
+    attributes:
+      label: Brand name
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and where is the right one?
+    validations:
+      required: true
