@@ -40,9 +40,7 @@ input[type="search"] { flex: 1 1 240px; min-width: 0; padding: 12px 14px; font: 
 .promo span { color: #d2d4d9; }
 .sizer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
 .sizer[hidden] { display: none; }
-.sizer label { font-weight: 600; }
-.sizer input { flex: 1 1 180px; min-width: 0; height: 32px; accent-color: var(--ink); }
-.sizer output { min-width: 58px; font-variant-numeric: tabular-nums; }
+.sizer #size { font-weight: 600; }
 .sizer .toggle { flex-wrap: wrap; }
 .sizer .toggle button { padding: 0 11px; }
 .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(220px, var(--size, 192px) + 50px)), 1fr)); gap: 12px; }

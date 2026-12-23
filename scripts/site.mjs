@@ -5,7 +5,7 @@ import { DIST, REPO_URL, SITE, SITE_URL, SIZES, at, identifier } from './shared.
 const brands = JSON.parse(fs.readFileSync(path.join(DIST, 'brands.json'), 'utf8'));
 const contours = brands.filter((brand) => brand.mono).length;
 const DEFAULT_SIZE = 192;
-const COMMON_SIZES = [16, 24, 32, 48, 64, 128, 192, 256, 512];
+const PREVIEW_SIZES = [16, 24, 32, 48, 64, 128, 192, 256, 512];
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const outbound = (host, content) => `https://${host}/?utm_source=car-logos&amp;utm_content=${content}`;
 
@@ -113,10 +113,8 @@ const brandPage = (brand) => {
     body: `<h1>${escape(name)} logo</h1>
 <p class="lead">Square, transparent ${formats}.${aliases.length ? ` Also found as ${escape(aliases.join(', '))}.` : ''}</p>
 <div class="sizer" hidden>
-<label for="size">Size</label>
-<input id="size" type="range" min="16" max="512" step="8" value="${DEFAULT_SIZE}">
-<output for="size">${DEFAULT_SIZE} px</output>
-<div class="toggle" role="group" aria-label="Common sizes">${COMMON_SIZES.map((px) => `<button type="button" value="${px}" aria-pressed="${px === DEFAULT_SIZE}">${px}</button>`).join('')}</div>
+<span id="size">Size in px</span>
+<div class="toggle" role="group" aria-labelledby="size">${PREVIEW_SIZES.map((px) => `<button type="button" value="${px}" aria-pressed="${px === DEFAULT_SIZE}">${px}</button>`).join('')}</div>
 </div>
 <div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><div class="stage"><img src="../../webp/l/${file}.webp" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" data-file="${file}"${hasSvg(file) ? ' data-svg' : ''}${small ? ` data-small="${smallFile(file)}"${hasSvg(smallFile(file)) ? ' data-small-svg' : ''}` : ''} alt="${escape(name)} logo, ${label.toLowerCase()}"></div><p>${label}</p><button type="button" class="save" hidden>Download PNG</button></div>`).join('')}</div>
 ${small ? '<p class="note">This logo has a simplified version for 48 px and below, with less detail so it stays clear.</p>\n' : ''}<h2>Download</h2>

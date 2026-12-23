@@ -45,8 +45,6 @@ for (const button of document.querySelectorAll('.code button'))
 const sizer = document.querySelector('.sizer');
 
 if (sizer) {
-  const slider = sizer.querySelector('input');
-  const label = sizer.querySelector('output');
   const presets = [...sizer.querySelectorAll('button')];
   const images = [...document.querySelectorAll('.preview img')];
   const saves = [...document.querySelectorAll('.save')];
@@ -56,6 +54,7 @@ if (sizer) {
   const RETINA = 2;
 
   const SMALL_UP_TO = 48;
+  let current = Number(sizer.querySelector('[aria-pressed="true"]').value);
 
   const artworkFor = ({ dataset }, px) =>
     dataset.small && px <= SMALL_UP_TO
@@ -70,8 +69,7 @@ if (sizer) {
   };
 
   const resize = (px) => {
-    slider.value = px;
-    label.textContent = `${px} px`;
+    current = px;
     document.querySelector('.previews').style.setProperty('--size', `${px}px`);
     presets.forEach((preset) => preset.setAttribute('aria-pressed', String(Number(preset.value) === px)));
     for (const image of images) {
@@ -86,7 +84,7 @@ if (sizer) {
   };
 
   const save = async (image) => {
-    const px = Number(slider.value);
+    const px = current;
     const { file } = artworkFor(image, px);
     const original = new Image();
     original.src = `../../png/l/${file}.png`;
@@ -101,9 +99,8 @@ if (sizer) {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
 
-  slider.addEventListener('input', () => resize(Number(slider.value)));
   presets.forEach((preset) => preset.addEventListener('click', () => resize(Number(preset.value))));
   saves.forEach((button, i) => button.addEventListener('click', () => save(images[i])));
   [sizer, ...saves].forEach((element) => (element.hidden = false));
-  resize(Number(slider.value));
+  resize(current);
 }
