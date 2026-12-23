@@ -1,5 +1,7 @@
 # car-logos
 
+[![npm version](https://img.shields.io/npm/v/car-logos?color=ffd60a&labelColor=000)](https://www.npmjs.com/package/car-logos) [![CI](https://img.shields.io/github/actions/workflow/status/parkr-app/car-logos/ci.yml?branch=main&labelColor=000)](https://github.com/parkr-app/car-logos/actions/workflows/ci.yml)
+
 433 car brand logos on the same square canvas, in colour and in black and white. As SVG, PNG, WebP and an icon font, for JavaScript, TypeScript, Node.js, React and React Native.
 
 <p>
@@ -61,13 +63,7 @@ Sizes are `s` (64 px), `m` (192 px) and `l` (512 px). File names never change.
 npm install car-logos
 ```
 
-The npm release is on its way. Until then, install the same package from the GitHub release:
-
-```sh
-npm install https://github.com/parkr-app/car-logos/releases/download/v0.1.0/car-logos-0.1.0.tgz
-```
-
-Every release is built, tested and signed in [GitHub Actions](.github/workflows/release.yml), never on a laptop. Check a downloaded package with `gh attestation verify car-logos-0.1.0.tgz -R parkr-app/car-logos`.
+Every release is built, tested and signed in [GitHub Actions](.github/workflows/release.yml), never on a laptop. npm shows the verified provenance, and `npm audit signatures` checks it.
 
 ## Import only the brands you need
 
