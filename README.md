@@ -61,11 +61,13 @@ Sizes are `s` (64 px), `m` (192 px) and `l` (512 px). File names never change.
 npm install car-logos
 ```
 
-The first npm release is on its way. Until then, install from GitHub, which builds the images on your machine in under a minute:
+The npm release is on its way. Until then, install the same package from the GitHub release:
 
 ```sh
-npm install github:parkr-app/car-logos
+npm install https://github.com/parkr-app/car-logos/releases/download/v0.1.0/car-logos-0.1.0.tgz
 ```
+
+Every release is built, tested and signed in [GitHub Actions](.github/workflows/release.yml), never on a laptop. Check a downloaded package with `gh attestation verify car-logos-0.1.0.tgz -R parkr-app/car-logos`.
 
 ## Import only the brands you need
 

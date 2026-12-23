@@ -51,8 +51,8 @@
     "add": "node scripts/add.mjs",
     "site": "npm run build && node scripts/site.mjs",
     "test": "node --test --test-concurrency=4 \"test/*.test.mjs\"",
-    "prepare": "npm run build",
-    "pages": "node scripts/site.mjs"
+    "pages": "node scripts/site.mjs",
+    "prepublishOnly": "node -e \"if(!process.env.GITHUB_ACTIONS){console.error('Releases are published by GitHub Actions: push a version tag');process.exit(1)}\""
   },
   "engines": {
     "node": ">=20"

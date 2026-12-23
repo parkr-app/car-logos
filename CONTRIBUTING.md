@@ -61,3 +61,12 @@ Most brands have a colour logo only as PNG and WebP. Turning one into a colour S
 - Slugs and font codepoints never change, because people link to them.
 - No bitmaps inside SVG files.
 - Never edit `dist`, it is generated.
+
+## Releasing
+
+For maintainers. GitHub Actions does the build, the tests, the GitHub release and the npm publish:
+
+```sh
+npm version minor
+git push --follow-tags
+```
