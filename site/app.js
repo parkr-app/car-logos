@@ -55,10 +55,18 @@ if (sizer) {
   const siteUrl = document.querySelector('meta[property="og:url"]').content.replace(/brands\/.*/, '');
   const RETINA = 2;
 
+  const SMALL_UP_TO = 48;
+
+  const artworkFor = ({ dataset }, px) =>
+    dataset.small && px <= SMALL_UP_TO
+      ? { file: dataset.small, vector: 'smallSvg' in dataset }
+      : { file: dataset.file, vector: 'svg' in dataset };
+
   const sourceFor = (image, px) => {
-    if ('svg' in image.dataset) return `svg/${image.dataset.file}.svg`;
+    const { file, vector } = artworkFor(image, px);
+    if (vector) return `svg/${file}.svg`;
     const folder = px * RETINA <= 64 ? 's' : px * RETINA <= 192 ? 'm' : 'l';
-    return `webp/${folder}/${image.dataset.file}.webp`;
+    return `webp/${folder}/${file}.webp`;
   };
 
   const resize = (px) => {
@@ -79,7 +87,7 @@ if (sizer) {
 
   const save = async (image) => {
     const px = Number(slider.value);
-    const { file } = image.dataset;
+    const { file } = artworkFor(image, px);
     const original = new Image();
     original.src = `../../png/l/${file}.png`;
     await original.decode();

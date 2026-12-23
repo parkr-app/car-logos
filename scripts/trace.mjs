@@ -1,7 +1,7 @@
 import potrace from 'potrace';
 import sharp from 'sharp';
 
-const RESOLUTION = 1536;
+export const RESOLUTION = 1536;
 const INK = 128;
 const NEAR_WHITE = 222;
 const NEAR_BLACK = 45;
@@ -46,6 +46,12 @@ const inkMask = (pixels, mode) => {
   return mask;
 };
 
+export const traceMask = (mask, turdSize = 60) =>
+  new Promise((resolve, reject) => {
+    const settings = { threshold: INK, turdSize, optTolerance: 0.6, alphaMax: 1.1 };
+    potrace.trace(mask, settings, (error, svg) => (error ? reject(error) : resolve(svg)));
+  });
+
 export const traceMono = async (input, mode = 'auto') => {
   const pixels = await sharp(input)
     .resize(RESOLUTION, RESOLUTION, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
@@ -56,8 +62,5 @@ export const traceMono = async (input, mode = 'auto') => {
     .median(5)
     .png()
     .toBuffer();
-  return new Promise((resolve, reject) => {
-    const settings = { threshold: INK, turdSize: 60, optTolerance: 0.6, alphaMax: 1.1 };
-    potrace.trace(mask, settings, (error, svg) => (error ? reject(error) : resolve(svg)));
-  });
+  return traceMask(mask);
 };

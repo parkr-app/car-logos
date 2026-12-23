@@ -3,6 +3,7 @@ export interface CarLogoData {
   name: string;
   svg: string | null;
   mono: string | null;
+  small?: { svg: string | null; mono: string } | null;
 }
 
 export interface ColorLogo extends CarLogoData {

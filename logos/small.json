@@ -1,0 +1,160 @@
+{
+  "abarth": {
+    "color": "<path d=\"M128 123Q258 42 392 124\" fill=\"none\" stroke=\"#0094d6\" stroke-width=\"50\"/>"
+  },
+  "alfa-romeo": {
+    "color": "<circle cx=\"256\" cy=\"256\" r=\"191\" fill=\"none\" stroke=\"#1e1d51\" stroke-width=\"60\"/>",
+    "mono": "<circle cx=\"256\" cy=\"256\" r=\"191\" fill=\"none\" stroke=\"#000\" stroke-width=\"64\"/>"
+  },
+  "artega": {
+    "color": "<rect x=\"112\" y=\"42\" width=\"296\" height=\"68\" fill=\"#000\"/>",
+    "mono": "<rect x=\"112\" y=\"42\" width=\"296\" height=\"68\" fill=\"#000\"/>"
+  },
+  "aston-martin": {
+    "tint": "#000",
+    "mono": "<rect x=\"157\" y=\"226\" width=\"198\" height=\"26\" fill=\"#fff\"/>",
+    "thicken": 2
+  },
+  "bentley": {
+    "tint": "#000",
+    "close": 6,
+    "protect": "<ellipse cx=\"256\" cy=\"255\" rx=\"60\" ry=\"50\"/>",
+    "despeckle": 400
+  },
+  "brabus": {
+    "tint": "#000",
+    "thicken": 5
+  },
+  "corre-la-licorne": {
+    "clip": "<circle cx=\"261\" cy=\"254\" r=\"170\"/>"
+  },
+  "david-brown": {
+    "color": "<rect x=\"84\" y=\"234\" width=\"158\" height=\"26\" fill=\"#a61b21\"/><rect x=\"272\" y=\"234\" width=\"168\" height=\"26\" fill=\"#a61b21\"/>",
+    "mono": "<rect x=\"84\" y=\"234\" width=\"158\" height=\"26\" fill=\"#000\"/><rect x=\"272\" y=\"234\" width=\"168\" height=\"26\" fill=\"#000\"/>"
+  },
+  "donkervoort": {
+    "color": "<rect x=\"134\" y=\"238\" width=\"238\" height=\"38\" fill=\"#c5161d\"/>",
+    "mono": "<rect x=\"134\" y=\"238\" width=\"238\" height=\"38\" fill=\"#000\"/>"
+  },
+  "edsel": {
+    "clip": "<circle cx=\"256\" cy=\"256\" r=\"133\"/>",
+    "color": "<circle cx=\"256\" cy=\"256\" r=\"176\" fill=\"none\" stroke=\"#6f696c\" stroke-width=\"14\"/><circle cx=\"256\" cy=\"256\" r=\"222\" fill=\"none\" stroke=\"#6f696c\" stroke-width=\"14\"/>",
+    "mono": "<circle cx=\"256\" cy=\"256\" r=\"176\" fill=\"none\" stroke=\"#000\" stroke-width=\"14\"/><circle cx=\"256\" cy=\"256\" r=\"222\" fill=\"none\" stroke=\"#000\" stroke-width=\"14\"/>"
+  },
+  "eterniti": {
+    "tint": "#161711",
+    "mono": "<rect x=\"96\" y=\"106\" width=\"322\" height=\"44\" fill=\"#fff\"/>",
+    "close": 5,
+    "thicken": 4
+  },
+  "facel-vega": {
+    "clip": "<circle cx=\"256\" cy=\"255\" r=\"168\"/>"
+  },
+  "foden": {
+    "tint": "#000",
+    "clip": "<path d=\"M256 98L408 176L256 390L104 176Z\"/>",
+    "open": 2
+  },
+  "genesis": {
+    "tint": "#000",
+    "mono": "<rect x=\"212\" y=\"228\" width=\"90\" height=\"30\" fill=\"#fff\"/>"
+  },
+  "hofele": {
+    "clip": "<circle cx=\"256\" cy=\"254\" r=\"164\"/>"
+  },
+  "inkas": {
+    "tint": "#231f20",
+    "mono": "<rect x=\"112\" y=\"312\" width=\"292\" height=\"86\" fill=\"#fff\"/>"
+  },
+  "isdera": {
+    "color": "<rect x=\"122\" y=\"411\" width=\"268\" height=\"62\" fill=\"#8ebee2\"/>",
+    "mono": "<rect x=\"122\" y=\"411\" width=\"268\" height=\"62\" fill=\"#fff\"/>"
+  },
+  "isotta-fraschini": {
+    "clip": "<circle cx=\"256\" cy=\"255\" r=\"160\"/>"
+  },
+  "jba-motors": {
+    "tint": "#231f20",
+    "clip": "<path d=\"M0 0H512V292H0Z\"/>",
+    "close": 4,
+    "protect": "<ellipse cx=\"256\" cy=\"237\" rx=\"86\" ry=\"46\"/>"
+  },
+  "jensen": {
+    "color": "<path d=\"M76 200A192 176 0 0 1 352 96\" fill=\"none\" stroke=\"#c4d62b\" stroke-width=\"40\"/><path d=\"M146 408A200 178 0 0 0 448 238\" fill=\"none\" stroke=\"#c4d62b\" stroke-width=\"40\"/>",
+    "mono": "<path d=\"M76 200A192 176 0 0 1 352 96\" fill=\"none\" stroke=\"#fff\" stroke-width=\"40\"/><path d=\"M146 408A200 178 0 0 0 448 238\" fill=\"none\" stroke=\"#fff\" stroke-width=\"40\"/>",
+    "thicken": 3
+  },
+  "lagonda": {
+    "tint": "#242021",
+    "mono": "<rect x=\"165\" y=\"238\" width=\"182\" height=\"27\" fill=\"#fff\"/>",
+    "close": 3,
+    "thicken": 3
+  },
+  "lamborghini": {
+    "color": "<path d=\"M76 92Q256 52 436 92\" fill=\"none\" stroke=\"#0a0a0a\" stroke-width=\"66\"/>"
+  },
+  "luxeed": {
+    "tint": "#000",
+    "mono": "<rect x=\"174\" y=\"240\" width=\"164\" height=\"32\" fill=\"#fff\"/>",
+    "thicken": 3
+  },
+  "maextro": {
+    "tint": "#000",
+    "mono": "<rect x=\"177\" y=\"121\" width=\"158\" height=\"270\" fill=\"#fff\"/><rect x=\"246\" y=\"54\" width=\"20\" height=\"54\" fill=\"#fff\"/><rect x=\"246\" y=\"404\" width=\"20\" height=\"54\" fill=\"#fff\"/><path d=\"M177 118L256 218L335 118M177 218H335M177 294H335M177 394L256 294L335 394\" fill=\"none\" stroke=\"#000\" stroke-width=\"12\"/>"
+  },
+  "pagani": {
+    "tint": "#000",
+    "clip": "<ellipse cx=\"256\" cy=\"256\" rx=\"214\" ry=\"104\"/>",
+    "despeckle": 160,
+    "open": 1
+  },
+  "peugeot": {
+    "tint": "#1d1d1b",
+    "mono": "<rect x=\"78\" y=\"60\" width=\"356\" height=\"50\" fill=\"#fff\"/>",
+    "thicken": 2
+  },
+  "plymouth": {
+    "tint": "#000",
+    "mono": "<circle cx=\"256\" cy=\"256\" r=\"207\" fill=\"none\" stroke=\"#000\" stroke-width=\"36\"/><circle cx=\"382\" cy=\"340\" r=\"15\" fill=\"#fff\"/>",
+    "open": 1.5
+  },
+  "porsche": {
+    "color": "<path d=\"M80 84Q256 20 432 84\" fill=\"none\" stroke=\"#e1be78\" stroke-width=\"44\"/><rect x=\"196\" y=\"180\" width=\"120\" height=\"22\" fill=\"#e1be78\"/>",
+    "mono": "<path d=\"M84 84Q256 20 428 84\" fill=\"none\" stroke=\"#fff\" stroke-width=\"42\"/><rect x=\"198\" y=\"182\" width=\"116\" height=\"20\" fill=\"#000\"/>",
+    "thicken": 1
+  },
+  "rimac": {
+    "tint": "#000",
+    "mono": "<path d=\"M66 55Q160 25 256 25Q352 25 449 55C462 210 430 290 390 345C350 410 305 455 256 487C207 455 162 410 122 345C82 290 50 210 66 55Z\" fill=\"#000\"/><path d=\"M151 139H297Q345 150 345 203Q345 240 309 259L352 297H302L254 260V227H279Q304 224 304 201Q304 178 285 176H194Z\" fill=\"#fff\"/>"
+  },
+  "rossion": {
+    "color": "<rect x=\"104\" y=\"76\" width=\"304\" height=\"62\" fill=\"#101010\"/>",
+    "mono": "<rect x=\"104\" y=\"76\" width=\"304\" height=\"62\" fill=\"#000\"/>"
+  },
+  "scania": {
+    "tint": "#041e42",
+    "clip": "<path d=\"M190 98H345V165L362 260L335 390L256 412L185 392L150 330L140 268L100 218L108 200L190 190Z\"/>",
+    "thicken": 2
+  },
+  "spania-gta": {
+    "color": "<rect x=\"121\" y=\"206\" width=\"268\" height=\"46\" fill=\"#fff\"/>",
+    "mono": "<rect x=\"121\" y=\"206\" width=\"268\" height=\"46\" fill=\"#fff\"/>"
+  },
+  "spyker": {
+    "tint": "#333",
+    "mono": "<clipPath id=\"wheel\"><path d=\"M0 0H512V230H0ZM0 284H512V512H0Z\"/></clipPath><g clip-path=\"url(#wheel)\"><circle cx=\"256\" cy=\"255\" r=\"125\" fill=\"#fff\"/><circle cx=\"256\" cy=\"255\" r=\"86\" fill=\"none\" stroke=\"#000\" stroke-width=\"14\"/><path d=\"M239 245L187 215M273 265L325 295M246 238L216 186M266 272L296 324M256 235L256 175M256 275L256 335M266 238L296 186M246 272L216 324M273 245L325 215M239 265L187 295\" fill=\"none\" stroke=\"#000\" stroke-width=\"9\"/></g>",
+    "thicken": 4
+  },
+  "stelato": {
+    "tint": "#000",
+    "mono": "<rect x=\"160\" y=\"234\" width=\"192\" height=\"46\" fill=\"#fff\"/><path d=\"M256 53Q262 215 345 235V277Q262 297 256 459Q250 297 167 277V235Q250 215 256 53Z\" fill=\"#000\"/>",
+    "thicken": 3
+  },
+  "stutz": {
+    "clip": "<circle cx=\"256\" cy=\"258\" r=\"126\"/><rect y=\"182\" width=\"512\" height=\"140\"/>"
+  },
+  "wanderer": {
+    "tint": "#000",
+    "clip": "<path d=\"M0 0H512V282H350L312 302L272 282H240L200 302L160 282H0Z\"/>"
+  }
+}

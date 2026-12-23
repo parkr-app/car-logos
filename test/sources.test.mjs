@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import sharp from 'sharp';
+import { readSmall } from '../scripts/small.mjs';
 import { CANVAS, at, colorFile, identifier, monoFile, rasterFile, readBrands, slugify } from '../scripts/shared.mjs';
 
 const brands = readBrands();
@@ -44,4 +45,8 @@ test('raster sources are square', async () => {
     const { width, height } = await sharp(file).metadata();
     assert.deepEqual([width, height], [CANVAS, CANVAS], file);
   }
+});
+
+test('small versions belong to brands with a contour', () => {
+  for (const slug of Object.keys(readSmall())) assert.ok(fs.existsSync(monoFile(slug)), slug);
 });

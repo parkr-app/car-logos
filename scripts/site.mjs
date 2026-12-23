@@ -88,11 +88,14 @@ ${promo('home')}`,
 });
 
 const brandPage = (brand) => {
-  const { slug, name, svg, mono, aliases } = brand;
+  const { slug, name, svg, mono, small, aliases } = brand;
   const tones = [['Colour', slug, 'color'], ...(mono ? [['Black', `${slug}-black`, 'black'], ['White', `${slug}-white`, 'white']] : [])];
-  const row = ([label, file, tone]) => {
+  const hasSvg = (file) => fs.existsSync(path.join(DIST, 'svg', `${file}.svg`));
+  const smallFile = (file) => file.replace(slug, `${slug}-small`);
+  const downloads = small ? [...tones, ...tones.map(([label, file, tone]) => [`${label}, small`, smallFile(file), tone])] : tones;
+  const row = ([label, file]) => {
     const links = [
-      ...(tone !== 'color' || svg ? [`<a href="../../svg/${file}.svg">SVG</a>`] : []),
+      ...(hasSvg(file) ? [`<a href="../../svg/${file}.svg">SVG</a>`] : []),
       ...['png', 'webp'].flatMap((format) => Object.entries(SIZES).map(([size, px]) => `<a href="../../${format}/${size}/${file}.${format}">${format.toUpperCase()} ${px}</a>`)),
     ];
     return `<tr><th scope="row">${label}</th><td>${links.join('')}</td></tr>`;
@@ -115,9 +118,9 @@ const brandPage = (brand) => {
 <output for="size">${DEFAULT_SIZE} px</output>
 <div class="toggle" role="group" aria-label="Common sizes">${COMMON_SIZES.map((px) => `<button type="button" value="${px}" aria-pressed="${px === DEFAULT_SIZE}">${px}</button>`).join('')}</div>
 </div>
-<div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><div class="stage"><img src="../../webp/l/${file}.webp" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" data-file="${file}"${tone !== 'color' || svg ? ' data-svg' : ''} alt="${escape(name)} logo, ${label.toLowerCase()}"></div><p>${label}</p><button type="button" class="save" hidden>Download PNG</button></div>`).join('')}</div>
-<h2>Download</h2>
-<div class="scroll"><table>${tones.map(row).join('')}</table></div>
+<div class="previews">${tones.map(([label, file, tone]) => `<div class="preview ${tone}"><div class="stage"><img src="../../webp/l/${file}.webp" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" data-file="${file}"${hasSvg(file) ? ' data-svg' : ''}${small ? ` data-small="${smallFile(file)}"${hasSvg(smallFile(file)) ? ' data-small-svg' : ''}` : ''} alt="${escape(name)} logo, ${label.toLowerCase()}"></div><p>${label}</p><button type="button" class="save" hidden>Download PNG</button></div>`).join('')}</div>
+${small ? '<p class="note">This logo has a simplified version for 48 px and below, with less detail so it stays clear.</p>\n' : ''}<h2>Download</h2>
+<div class="scroll"><table>${downloads.map(row).join('')}</table></div>
 <h2>Direct URL</h2>
 ${code(`<img src="${url}" width="${DEFAULT_SIZE}" height="${DEFAULT_SIZE}" alt="${name}">`)}
 ${component}

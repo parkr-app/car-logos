@@ -3,9 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
+import { readSmall } from '../scripts/small.mjs';
 import { DIST, SIZES, eachParallel, monoFile, readBrands } from '../scripts/shared.mjs';
 
-const files = readBrands().flatMap(({ slug, codepoint }) => (codepoint ? [slug, `${slug}-black`, `${slug}-white`] : [slug]));
+const smallSlugs = Object.keys(readSmall());
+const files = [
+  ...readBrands().flatMap(({ slug, codepoint }) => (codepoint ? [slug, `${slug}-black`, `${slug}-white`] : [slug])),
+  ...smallSlugs.flatMap((slug) => ['small', 'small-black', 'small-white'].map((variant) => `${slug}-${variant}`)),
+];
 
 for (const format of ['png', 'webp'])
   for (const [size, px] of Object.entries(SIZES))
@@ -40,5 +45,19 @@ test('holes inside contours stay open', async () => {
     const [drawn, open] = await Promise.all([alpha(svg), alpha(svg.replaceAll('<path', '<path fill-rule="evenodd"'))]);
     const filled = drawn.reduce((sum, value, i) => sum + (Math.abs(value - open[i]) > 128), 0);
     assert.ok(filled <= 25, `${slug} has ${filled} filled pixels`);
+  });
+});
+
+test('small versions lose less of the drawing at 32 px than the full logo', async () => {
+  const loss = async (file) => {
+    const full = await sharp(path.join(DIST, 'png/l', file)).resize(256, 256).flatten({ background: '#fff' }).png().toBuffer();
+    const shrunk = await sharp(full).resize(32, 32).png().toBuffer();
+    const [before, after] = await Promise.all([full, shrunk].map((image) => sharp(image).resize(256, 256).extractChannel(0).raw().toBuffer()));
+    const ink = before.reduce((sum, value) => sum + (value < 245), 0);
+    return before.reduce((sum, value, i) => sum + Math.abs(value - after[i]), 0) / ink;
+  };
+  await eachParallel(smallSlugs, async (slug) => {
+    const [full, small] = await Promise.all([loss(`${slug}-black.png`), loss(`${slug}-small-black.png`)]);
+    assert.ok(small <= full + 1, `${slug} loses ${small.toFixed(1)}, the full logo ${full.toFixed(1)}`);
   });
 });

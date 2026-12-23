@@ -36,6 +36,7 @@
 | PNG and WebP, 64, 192 and 512 px | 445 brands | 420 brands |
 | SVG | 130 brands | 420 brands |
 | Icon font | | 420 brands |
+| Simplified small versions | 36 brands | 36 brands |
 
 Every logo is centred on a square with the same margin and a transparent background, so they line up in lists without extra CSS.
 
@@ -56,6 +57,16 @@ No install needed:
 | All brands | [`https://parkr-app.github.io/car-logos/brands.json`](https://parkr-app.github.io/car-logos/brands.json) |
 
 Sizes are `s` (64 px), `m` (192 px) and `l` (512 px). File names never change.
+
+### Small versions for 48 px and below
+
+36 very detailed logos, such as Bentley, Peugeot and Alfa Romeo, also have a simplified version. Tiny text is gone, thin lines are thicker and narrow gaps are closed, so they stay clear in lists and on map pins. Add `-small` to the file name:
+
+```html
+<img src="https://parkr-app.github.io/car-logos/svg/bentley-small.svg" width="32" height="32" alt="Bentley">
+```
+
+Black and white versions are `bentley-small-black` and `bentley-small-white`. In `brands.json` these brands have `"small": true`. The React and React Native components pick the small version on their own when `size` is 48 or less.
 
 ## Install
 
@@ -130,7 +141,7 @@ Do not want a dependency? Copy just the logos you need into your project:
 npx car-logos add tesla volvo "land rover" --format webp --variant color,white --size s,m --out src/assets/logos
 ```
 
-`npx car-logos list` shows all brands.
+`npx car-logos list` shows all brands. Add `--small` to get the simplified version of detailed logos.
 
 ## Find a brand by name
 

@@ -12,13 +12,14 @@ const SIZES = ['s', 'm', 'l'];
 
 const HELP = `Copy only the car logos you need into your project.
 
-  car-logos add <brand...> [--format svg,png,webp] [--variant color,black,white] [--size s,m,l] [--out dir]
+  car-logos add <brand...> [--format svg,png,webp] [--variant color,black,white] [--size s,m,l] [--small] [--out dir]
   car-logos font <brand...> [--out dir]
   car-logos list [text]
 
   --format   default svg
   --variant  default color, black and white are the one-colour contours
   --size     for png and webp: s 64px, m 192px, l 512px, default m
+  --small    use the simplified version of detailed logos, for 48px and below
   --out      default ./car-logos
 
 Examples
@@ -35,6 +36,7 @@ const options = {
   variant: { type: 'string', default: 'color' },
   size: { type: 'string', default: 'm' },
   out: { type: 'string', default: 'car-logos' },
+  small: { type: 'boolean', default: false },
   help: { type: 'boolean', short: 'h' },
 };
 
@@ -53,17 +55,18 @@ const pick = (value, allowed, label) => {
   return picked;
 };
 
-const filesFor = (brand, formats, variants, sizes) =>
+const filesFor = (brand, formats, variants, sizes, small) =>
   variants.flatMap((variant) => {
     if (variant !== 'color' && !brand.mono) {
       console.warn(`${brand.name} has no contour yet, skipping ${variant}`);
       return [];
     }
-    const file = variant === 'color' ? brand.slug : `${brand.slug}-${variant}`;
+    const base = small && brand.small ? `${brand.slug}-small` : brand.slug;
+    const file = variant === 'color' ? base : `${base}-${variant}`;
     const raster = (type) => sizes.map((size) => [`${type}/${size}/${file}.${type}`, `${file}${sizes.length > 1 ? `-${size}` : ''}.${type}`]);
     return formats.flatMap((format) => {
       if (format !== 'svg') return raster(format);
-      if (variant !== 'color' || brand.svg) return [[`svg/${file}.svg`, `${file}.svg`]];
+      if (fs.existsSync(path.join(DIST, `svg/${file}.svg`))) return [[`svg/${file}.svg`, `${file}.svg`]];
       console.warn(`${brand.name} has no colour SVG yet, using png`);
       return raster('png');
     });
@@ -88,7 +91,7 @@ const add = (names, values) => {
   const formats = pick(values.format, FORMATS, 'format');
   const variants = pick(values.variant, VARIANTS, 'variant');
   const sizes = pick(values.size, SIZES, 'size');
-  const files = new Map(resolveBrands(names).flatMap((brand) => filesFor(brand, formats, variants, sizes)));
+  const files = new Map(resolveBrands(names).flatMap((brand) => filesFor(brand, formats, variants, sizes, values.small)));
   for (const [from, to] of files) save(values.out, to, fs.readFileSync(path.join(DIST, from)));
 };
 
@@ -120,9 +123,9 @@ const font = async (names, values) => {
 };
 
 const list = (text = '') => {
-  for (const { slug, name, svg, mono } of brands)
+  for (const { slug, name, svg, mono, small } of brands)
     if (`${slug} ${name}`.toLowerCase().includes(text.toLowerCase()))
-      console.log(`${slug.padEnd(22)}${name.padEnd(28)}${['png', 'webp', svg && 'svg', mono && 'black/white'].filter(Boolean).join(' ')}`);
+      console.log(`${slug.padEnd(22)}${name.padEnd(28)}${['png', 'webp', svg && 'svg', mono && 'black/white', small && 'small'].filter(Boolean).join(' ')}`);
 };
 
 const { values, positionals } = parse();

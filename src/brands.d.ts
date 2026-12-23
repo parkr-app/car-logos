@@ -13,6 +13,7 @@ export interface Brand {
   codepoint: string | null;
   svg: boolean;
   mono: boolean;
+  small: boolean;
 }
 
 export declare const brands: Brand[];

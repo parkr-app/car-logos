@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { buildFont } from './font.mjs';
+import { readSmall, simplify } from './small.mjs';
 import { DIST, SIZES, at, colorFile, eachParallel, identifier, monoFile, rasterFile, readBrands } from './shared.mjs';
 
 sharp.concurrency(1);
@@ -16,10 +17,13 @@ for (const dir of ['svg', 'logos', 'font']) fs.mkdirSync(out(dir), { recursive: 
 for (const format of ['png', 'webp'])
   for (const size of Object.keys(SIZES)) fs.mkdirSync(out(format, size), { recursive: true });
 
+const recipes = readSmall();
+
 const brands = readBrands().map(({ source, monoSource, ...brand }) => ({
   ...brand,
   svg: fs.existsSync(colorFile(brand.slug)),
   mono: fs.existsSync(monoFile(brand.slug)),
+  small: brand.slug in recipes,
 }));
 
 const FULL_COLOR = { png: { palette: true, quality: 92, effort: 8 }, webp: { quality: 80, alphaQuality: 85, effort: 5 } };
@@ -35,19 +39,27 @@ const writeRasters = async (input, file, settings) => {
   }
 };
 
-const writeBrand = async ({ slug, name, svg, mono }) => {
-  await writeRasters(svg ? colorFile(slug) : rasterFile(slug), slug, FULL_COLOR);
-  if (svg) fs.copyFileSync(colorFile(slug), out('svg', `${slug}.svg`));
-  if (mono)
-    for (const [tone, color] of Object.entries(TONES)) {
-      const painted = paint(read(monoFile(slug)), color);
-      fs.writeFileSync(out('svg', `${slug}-${tone}.svg`), painted);
-      await writeRasters(Buffer.from(painted), `${slug}-${tone}`, ONE_COLOR);
-    }
+const writeArtwork = async (file, { svg, raster, mono }) => {
+  await writeRasters(svg ? Buffer.from(svg) : raster, file, FULL_COLOR);
+  if (svg) fs.writeFileSync(out('svg', `${file}.svg`), svg);
+  if (!mono) return;
+  for (const [tone, color] of Object.entries(TONES)) {
+    const painted = paint(mono, color);
+    fs.writeFileSync(out('svg', `${file}-${tone}.svg`), painted);
+    await writeRasters(Buffer.from(painted), `${file}-${tone}`, ONE_COLOR);
+  }
+};
+
+const writeBrand = async ({ slug, name, svg, mono, small }) => {
+  const artwork = { svg: svg ? read(colorFile(slug)) : null, raster: rasterFile(slug), mono: mono ? read(monoFile(slug)) : null };
+  const simplified = small ? await simplify(slug, recipes[slug]) : null;
+  await writeArtwork(slug, artwork);
+  if (simplified) await writeArtwork(`${slug}-small`, simplified);
   if (!svg && !mono) return;
   const id = identifier(slug);
-  const logo = { slug, name, svg: svg ? read(colorFile(slug)) : null, mono: mono ? read(monoFile(slug)) : null };
-  const type = `{ slug: '${slug}'; name: string; svg: ${svg ? 'string' : 'null'}; mono: ${mono ? 'string' : 'null'} }`;
+  const inlineSmall = simplified && { svg: svg ? simplified.svg.trim() : null, mono: simplified.mono.trim() };
+  const logo = { slug, name, svg: artwork.svg, mono: artwork.mono, small: inlineSmall };
+  const type = `{ slug: '${slug}'; name: string; svg: ${svg ? 'string' : 'null'}; mono: ${mono ? 'string' : 'null'}; small: ${small ? `{ svg: ${svg ? 'string' : 'null'}; mono: string }` : 'null'} }`;
   fs.writeFileSync(out('logos', `${slug}.js`), `export const ${id} = ${JSON.stringify(logo)};\nexport default ${id};\n`);
   fs.writeFileSync(out('logos', `${slug}.d.ts`), `export declare const ${id}: ${type};\nexport default ${id};\n`);
 };
@@ -63,4 +75,4 @@ for (const file of fs.readdirSync(at('src'))) fs.copyFileSync(at('src', file), o
 
 const contours = brands.filter((brand) => brand.mono);
 await Promise.all([eachParallel(brands, writeBrand), buildFont(contours, out('font'))]);
-console.log(`Built ${brands.length} brands: ${brands.filter((b) => b.svg).length} colour SVG, ${contours.length} contours`);
+console.log(`Built ${brands.length} brands: ${brands.filter((b) => b.svg).length} colour SVG, ${contours.length} contours, ${brands.filter((b) => b.small).length} small versions`);

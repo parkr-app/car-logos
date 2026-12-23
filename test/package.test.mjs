@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { brands, findBrand } from 'car-logos/brands';
-import { tesla } from 'car-logos';
+import { abarth, tesla } from 'car-logos';
 import volvo from 'car-logos/logos/volvo';
 import { CarLogo } from 'car-logos/react';
 import { ROOT, at } from '../scripts/shared.mjs';
@@ -27,7 +27,7 @@ const bundle = async (contents, options = {}) => {
 };
 
 test('importing one logo from the index bundles only that logo', async () => {
-  const code = await bundle(`import { tesla } from 'car-logos'; console.log(tesla.svg)`);
+  const code = await bundle(`import { abarth, tesla } from 'car-logos'; console.log(tesla.svg)`);
   assert.ok(code.includes('Tesla'));
   assert.ok(!code.includes('Volvo'));
   assert.ok(code.length < 5000, `${code.length} bytes`);
@@ -58,6 +58,16 @@ test('React renders colour and contour', () => {
   assert.throws(() => renderToStaticMarkup(createElement(CarLogo, { logo: { ...tesla, svg: null } })), /no color SVG/);
 });
 
+test('React picks the small version up to 48 px', () => {
+  const html = (props) => renderToStaticMarkup(createElement(CarLogo, { logo: abarth, ...props }));
+  const inner = (svg) => svg.slice(svg.indexOf('>') + 1, -'</svg>'.length);
+  assert.notEqual(abarth.small.svg, abarth.svg);
+  for (const [variant, kind] of [['color', 'svg'], ['mono', 'mono']]) {
+    assert.ok(html({ variant, size: 48 }).includes(inner(abarth.small[kind])));
+    assert.ok(html({ variant, size: 49 }).includes(inner(abarth[kind])));
+  }
+});
+
 test('React Native passes the picked SVG to react-native-svg', async () => {
   const code = await bundle(`export { CarLogo } from 'car-logos/react-native'`);
   const stub = code.replace(/from"react-native-svg"/, 'from"data:text/javascript,export const SvgXml=()=>null"').replace(/from"react"/, 'from"data:text/javascript,export const createElement=(type,props)=>({type,props})"');
@@ -85,5 +95,7 @@ test('the CLI copies only what was asked for and subsets the font', () => {
   run('font', 'tesla', 'volvo');
   assert.ok(fs.statSync(path.join(dir, 'car-logos.woff2')).size < 5000);
   assert.throws(() => run('add', 'nonsense'));
+  run('add', 'brabus', 'tesla', '--small', '--variant', 'color,black', '--out', dir);
+  assert.ok(['brabus-small.svg', 'brabus-small-black.svg', 'tesla-black.svg'].every((file) => fs.existsSync(path.join(dir, file))));
   fs.rmSync(dir, { recursive: true });
 });
