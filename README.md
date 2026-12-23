@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/car-logos?color=ffd60a&labelColor=000)](https://www.npmjs.com/package/car-logos) [![CI](https://img.shields.io/github/actions/workflow/status/parkr-app/car-logos/ci.yml?branch=main&labelColor=000)](https://github.com/parkr-app/car-logos/actions/workflows/ci.yml)
 
-433 car brand logos on the same square canvas, in colour and in black and white. As SVG, PNG, WebP and an icon font, for JavaScript, TypeScript, Node.js, React and React Native.
+445 car brand logos on the same square canvas, in colour and in black and white. As SVG, PNG, WebP and an icon font, for JavaScript, TypeScript, Node.js, React and React Native.
 
 <p>
   <a href="https://parkr-app.github.io/car-logos/brands/tesla/"><img src="https://parkr-app.github.io/car-logos/png/m/tesla.png" width="64" height="64" alt="tesla logo"></a>
@@ -33,9 +33,9 @@
 
 | | Colour | Black and white contour |
 | --- | --- | --- |
-| PNG and WebP, 64, 192 and 512 px | 433 brands | 405 brands |
-| SVG | 124 brands | 405 brands |
-| Icon font | | 405 brands |
+| PNG and WebP, 64, 192 and 512 px | 445 brands | 420 brands |
+| SVG | 130 brands | 420 brands |
+| Icon font | | 420 brands |
 
 Every logo is centred on a square with the same margin and a transparent background, so they line up in lists without extra CSS.
 

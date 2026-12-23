@@ -4,6 +4,8 @@ import sharp from 'sharp';
 const RESOLUTION = 1536;
 const INK = 128;
 const NEAR_WHITE = 222;
+const NEAR_BLACK = 45;
+const FIXED_THRESHOLDS = { light: NEAR_WHITE, dark: NEAR_BLACK };
 
 const otsu = (values) => {
   const histogram = new Array(256).fill(0);
@@ -33,7 +35,7 @@ const inkMask = (pixels, mode) => {
     if (pixels[i * 4 + 3] > INK) opaque.push(luminance[i]);
   }
   const { threshold: middle, deviation } = otsu(opaque);
-  const threshold = mode === 'light' ? NEAR_WHITE : middle;
+  const threshold = FIXED_THRESHOLDS[mode] ?? middle;
   const flat = mode === 'silhouette' || (mode === 'auto' && deviation < 22);
   const invert = mode === 'invert';
   const mask = Buffer.alloc(count, 255);

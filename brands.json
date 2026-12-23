@@ -1,5 +1,20 @@
 [
   {
+    "slug": "212",
+    "name": "212",
+    "aliases": [
+      "Beijing 212",
+      "BAW 212"
+    ],
+    "country": "CN",
+    "founded": null,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e19b",
+    "source": "https://www.baw212.com/",
+    "monoSource": "traced"
+  },
+  {
     "slug": "9ff",
     "name": "9ff",
     "aliases": [],
@@ -117,7 +132,7 @@
     "nhtsaMakeId": null,
     "codepoint": "e00a",
     "source": "https://github.com/vehiclespecs/brand-logos",
-    "monoSource": "https://github.com/vehiclespecs/brand-logos"
+    "monoSource": "traced"
   },
   {
     "slug": "aixam",
@@ -378,7 +393,9 @@
   {
     "slug": "atalanta",
     "name": "Atalanta",
-    "aliases": [],
+    "aliases": [
+      "Atalanta Motors"
+    ],
     "country": null,
     "founded": 1936,
     "wikidataId": "Q753296",
@@ -397,6 +414,18 @@
     "nhtsaMakeId": null,
     "codepoint": "e021",
     "source": "https://www.carlogos.org/car-logos/ats-logo-2012.png",
+    "monoSource": "traced"
+  },
+  {
+    "slug": "auburn",
+    "name": "Auburn",
+    "aliases": [],
+    "country": "US",
+    "founded": 1900,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e19c",
+    "source": "https://commons.wikimedia.org/wiki/File:Auburn-auto_1906_logo.jpg",
     "monoSource": "traced"
   },
   {
@@ -565,6 +594,17 @@
     "codepoint": "e02e",
     "source": "https://github.com/cardog-ai/icons",
     "monoSource": "https://github.com/simple-icons/simple-icons"
+  },
+  {
+    "slug": "berkeley",
+    "name": "Berkeley",
+    "aliases": [],
+    "country": "GB",
+    "founded": 1956,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_Berkeley.JPG"
   },
   {
     "slug": "berliet",
@@ -744,6 +784,20 @@
     "nhtsaMakeId": null,
     "codepoint": "e03b",
     "source": "https://www.carlogos.org/logo/Brilliance-logo-3840x2160.png",
+    "monoSource": "traced"
+  },
+  {
+    "slug": "bristol",
+    "name": "Bristol",
+    "aliases": [
+      "Bristol Cars"
+    ],
+    "country": "GB",
+    "founded": 1945,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e19e",
+    "source": "https://commons.wikimedia.org/wiki/File:Bristol-Signature-2019.jpg",
     "monoSource": "traced"
   },
   {
@@ -967,7 +1021,9 @@
   {
     "slug": "chevrolet-corvette",
     "name": "Chevrolet Corvette",
-    "aliases": [],
+    "aliases": [
+      "Corvette"
+    ],
     "country": "US",
     "founded": null,
     "wikidataId": "Q56166",
@@ -986,7 +1042,19 @@
     "nhtsaMakeId": 477,
     "codepoint": "e04f",
     "source": "https://github.com/cardog-ai/icons",
-    "monoSource": "https://github.com/simple-icons/simple-icons"
+    "monoSource": "https://github.com/cardog-ai/icons"
+  },
+  {
+    "slug": "cisitalia",
+    "name": "Cisitalia",
+    "aliases": [],
+    "country": "IT",
+    "founded": 1946,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e19f",
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_Cisitalia.JPG",
+    "monoSource": "traced"
   },
   {
     "slug": "citroen",
@@ -1010,6 +1078,18 @@
     "nhtsaMakeId": null,
     "codepoint": "e051",
     "source": "https://www.carlogos.org/logo/Cizeta-logo-640x480.png",
+    "monoSource": "traced"
+  },
+  {
+    "slug": "cole",
+    "name": "Cole",
+    "aliases": [],
+    "country": "US",
+    "founded": 1909,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cole-motor_1912_logo.jpg",
     "monoSource": "traced"
   },
   {
@@ -1914,6 +1994,18 @@
     "monoSource": "traced"
   },
   {
+    "slug": "gillet",
+    "name": "Gillet",
+    "aliases": [],
+    "country": "BE",
+    "founded": 1992,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a1",
+    "source": "https://gillet-automobiles.com/",
+    "monoSource": "traced"
+  },
+  {
     "slug": "ginetta",
     "name": "Ginetta",
     "aliases": [],
@@ -2099,7 +2191,9 @@
   {
     "slug": "hindustan-motors",
     "name": "Hindustan Motors",
-    "aliases": [],
+    "aliases": [
+      "Hindustan"
+    ],
     "country": "IN",
     "founded": 1942,
     "wikidataId": "Q1422710",
@@ -2341,7 +2435,9 @@
   {
     "slug": "ikco",
     "name": "IKCO",
-    "aliases": [],
+    "aliases": [
+      "Iran Khodro"
+    ],
     "country": "IR",
     "founded": 1962,
     "wikidataId": "Q1343045",
@@ -2408,6 +2504,18 @@
     "nhtsaMakeId": null,
     "codepoint": "e0bc",
     "source": "https://www.carlogos.org/logo/Innocenti-logo-310x310.png",
+    "monoSource": "traced"
+  },
+  {
+    "slug": "intermeccanica",
+    "name": "Intermeccanica",
+    "aliases": [],
+    "country": "CA",
+    "founded": 1959,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a2",
+    "source": "https://intermeccanica.com/",
     "monoSource": "traced"
   },
   {
@@ -2873,8 +2981,9 @@
     "founded": 1999,
     "wikidataId": "Q1126499",
     "nhtsaMakeId": null,
-    "codepoint": null,
-    "source": "https://www.carlogos.org/logo/Laraki-logo-1920x1080.png"
+    "codepoint": "e196",
+    "source": "https://www.carlogos.org/logo/Laraki-logo-1920x1080.png",
+    "monoSource": "traced"
   },
   {
     "slug": "leapmotor",
@@ -3074,8 +3183,9 @@
     "founded": 2009,
     "wikidataId": "Q711545",
     "nhtsaMakeId": null,
-    "codepoint": null,
-    "source": "https://www.carlogos.org/logo/Luxgen-logo-2009-2560x1440.png"
+    "codepoint": "e197",
+    "source": "https://www.carlogos.org/logo/Luxgen-logo-2009-2560x1440.png",
+    "monoSource": "traced"
   },
   {
     "slug": "lynk-and-co",
@@ -3271,7 +3381,7 @@
     "nhtsaMakeId": 2236,
     "codepoint": "e0fa",
     "source": "https://github.com/cardog-ai/icons",
-    "monoSource": "https://github.com/simple-icons/simple-icons"
+    "monoSource": "https://github.com/cardog-ai/icons"
   },
   {
     "slug": "melkus",
@@ -3416,7 +3526,9 @@
   {
     "slug": "mk",
     "name": "MK",
-    "aliases": [],
+    "aliases": [
+      "MK Sportscars"
+    ],
     "country": "GB",
     "founded": null,
     "wikidataId": "Q1881582",
@@ -3618,6 +3730,20 @@
     "monoSource": "traced"
   },
   {
+    "slug": "osca",
+    "name": "OSCA",
+    "aliases": [
+      "O.S.C.A."
+    ],
+    "country": "IT",
+    "founded": 1947,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a3",
+    "source": "https://commons.wikimedia.org/wiki/File:OSCA_badge_-_Flickr_-_exfordy.jpg",
+    "monoSource": "traced"
+  },
+  {
     "slug": "oshkosh",
     "name": "Oshkosh",
     "aliases": [],
@@ -3664,6 +3790,20 @@
     "codepoint": "e11a",
     "source": "https://github.com/cardog-ai/icons",
     "monoSource": "https://github.com/cardog-ai/icons"
+  },
+  {
+    "slug": "panhard",
+    "name": "Panhard",
+    "aliases": [
+      "Panhard et Levassor"
+    ],
+    "country": "FR",
+    "founded": 1887,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a4",
+    "source": "https://commons.wikimedia.org/wiki/File:Pl_logo5.gif",
+    "monoSource": "traced"
   },
   {
     "slug": "panoz",
@@ -3877,8 +4017,9 @@
     "founded": null,
     "wikidataId": null,
     "nhtsaMakeId": null,
-    "codepoint": null,
-    "source": "https://www.carlogos.org/car-logos/puritalia-logo-2017.png"
+    "codepoint": "e198",
+    "source": "https://www.carlogos.org/car-logos/puritalia-logo-2017.png",
+    "monoSource": "traced"
   },
   {
     "slug": "qoros",
@@ -3900,8 +4041,9 @@
     "founded": null,
     "wikidataId": null,
     "nhtsaMakeId": null,
-    "codepoint": null,
-    "source": "https://www.carlogos.org/logo/Radical-Sportscars-logo-2000x800.png"
+    "codepoint": "e199",
+    "source": "https://www.carlogos.org/logo/Radical-Sportscars-logo-2000x800.png",
+    "monoSource": "traced"
   },
   {
     "slug": "ram",
@@ -3916,7 +4058,7 @@
     "nhtsaMakeId": 496,
     "codepoint": "e12d",
     "source": "https://github.com/cardog-ai/icons",
-    "monoSource": "https://github.com/simple-icons/simple-icons"
+    "monoSource": "https://github.com/cardog-ai/icons"
   },
   {
     "slug": "rambler",
@@ -3955,9 +4097,25 @@
     "monoSource": "https://github.com/simple-icons/simple-icons"
   },
   {
+    "slug": "renault-korea",
+    "name": "Renault Korea",
+    "aliases": [
+      "Renault Korea Motors"
+    ],
+    "country": "KR",
+    "founded": null,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": "e1a5",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_2021.svg",
+    "monoSource": "traced"
+  },
+  {
     "slug": "renault-samsung",
     "name": "Renault Samsung",
-    "aliases": [],
+    "aliases": [
+      "Renault Samsung Motors"
+    ],
     "country": "KR",
     "founded": 1994,
     "wikidataId": "Q494168",
@@ -4778,7 +4936,9 @@
   {
     "slug": "ud",
     "name": "UD",
-    "aliases": [],
+    "aliases": [
+      "UD Trucks"
+    ],
     "country": null,
     "founded": null,
     "wikidataId": null,
@@ -4834,6 +4994,17 @@
     "codepoint": "e177",
     "source": "https://www.carlogos.org/logo/Vencer-logo-1024x768.png",
     "monoSource": "traced"
+  },
+  {
+    "slug": "venturi",
+    "name": "Venturi",
+    "aliases": [],
+    "country": "FR",
+    "founded": 1984,
+    "wikidataId": null,
+    "nhtsaMakeId": null,
+    "codepoint": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_Venturi.JPG"
   },
   {
     "slug": "venucia",
@@ -5117,7 +5288,9 @@
   {
     "slug": "zarooq-motors",
     "name": "Zarooq Motors",
-    "aliases": [],
+    "aliases": [
+      "Zarooq"
+    ],
     "country": null,
     "founded": null,
     "wikidataId": null,
@@ -5206,8 +5379,9 @@
     "founded": 2013,
     "wikidataId": "Q16041304",
     "nhtsaMakeId": null,
-    "codepoint": null,
-    "source": "https://www.carlogos.org/car-logos/zhinuo-logo-800x600-show.png"
+    "codepoint": "e19a",
+    "source": "https://www.carlogos.org/car-logos/zhinuo-logo-800x600-show.png",
+    "monoSource": "traced"
   },
   {
     "slug": "zotye",

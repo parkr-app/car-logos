@@ -6,7 +6,7 @@ Do you represent a brand and want its logo changed or removed? [Open a request](
 
 # Sources
 
-The logo files were collected from these projects, then trimmed, squared, cleaned and, for many contours, traced. The `source` field in `brands.json` says where each colour logo comes from, and `monoSource` does the same for contours.
+The logo files were collected from these projects, then trimmed, separated from text next to the emblem, squared, cleaned and, for many contours, traced. The `source` field in `brands.json` says where each colour logo comes from, and `monoSource` does the same for contours.
 
 | Project | Used for | License of the project |
 | --- | --- | --- |
@@ -14,6 +14,10 @@ The logo files were collected from these projects, then trimmed, squared, cleane
 | [vehiclespecs/brand-logos](https://github.com/vehiclespecs/brand-logos) | Colour SVG | MIT, Copyright (c) 2026 vehiclespecs.io |
 | [cardog-ai/icons](https://github.com/cardog-ai/icons) | Colour and one-colour SVG | MIT, Copyright (c) Cardog |
 | [simple-icons/simple-icons](https://github.com/simple-icons/simple-icons) | One-colour SVG | CC0 1.0 |
+| [Wikimedia Commons](https://commons.wikimedia.org) | Auburn, Berkeley, Cisitalia, Cole, Panhard, Renault Korea, Venturi | Public domain |
+| [OSCA badge](https://commons.wikimedia.org/wiki/File:OSCA_badge_-_Flickr_-_exfordy.jpg) by Brian Snelson | OSCA, cut out and traced | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Bristol signature](https://commons.wikimedia.org/wiki/File:Bristol-Signature-2019.jpg) by Matthias v.d. Elbe | Bristol, traced | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Official websites of the brands | 212, Gillet, Intermeccanica | Trademarks of the brands |
 
 These licenses cover the work of those projects, not the trademarks. Many bitmaps in car-logos-dataset originate from [carlogos.org](https://www.carlogos.org). Metadata comes from Wikidata (CC0) and NHTSA vPIC (public domain).
 

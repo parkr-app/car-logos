@@ -1,7 +1,7 @@
 {
   "name": "car-logos",
   "version": "0.1.0",
-  "description": "430+ car brand logos as square SVG, PNG, WebP and an icon font. Tree-shakable, for JavaScript, TypeScript, Node.js, React and React Native.",
+  "description": "440+ car brand logos as square SVG, PNG, WebP and an icon font. Tree-shakable, for JavaScript, TypeScript, Node.js, React and React Native.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

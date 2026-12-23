@@ -12,7 +12,7 @@ const HELP = `Add or update a brand.
   --svg      colour logo as a real vector, preferred
   --png      colour logo as a transparent bitmap, 512 px or larger
   --mono     one-colour contour as SVG, traced from the colour logo when left out
-  --trace    how to trace: auto, light (keeps pale parts), silhouette (best for chrome), off
+  --trace    how to trace: auto, light (keeps pale parts), dark (only black parts), silhouette (best for chrome), off
   --source   page the logo comes from
   --country  ISO code, for example SE
   --founded  year
@@ -39,7 +39,7 @@ const stop = (message) => {
 
 const [name] = positionals;
 if (!name) stop(HELP);
-if (!['auto', 'light', 'silhouette', 'off'].includes(values.trace)) stop('Use --trace auto, light, silhouette or off');
+if (!['auto', 'light', 'dark', 'silhouette', 'off'].includes(values.trace)) stop('Use --trace auto, light, dark, silhouette or off');
 
 const brands = readBrands();
 const slug = slugify(name);

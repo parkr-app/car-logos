@@ -26,6 +26,7 @@ You need Node.js 20 or newer. One command does the resizing, cleaning, contour a
    | --- | --- |
    | `--trace auto` | Default. Dark parts become ink |
    | `--trace light` | Pale or colourful parts went missing |
+   | `--trace dark` | The logo has black line art on strong colours, like Abarth |
    | `--trace silhouette` | The logo is chrome or has gradients, and its holes are transparent |
    | `--mono contour.svg` | You have a proper one-colour version |
    | `--trace off` | None of them look right. The brand then ships in colour only |
@@ -48,9 +49,11 @@ Most brands have a colour logo only as PNG and WebP. Turning one into a colour S
 
 ## Wanted
 
-**Missing brands**, where we only found tiny images: Auburn, Berkeley, Bristol, Brooke, Cisitalia, Cole, Elva, Gillet, Intermeccanica, Mastretta, MEV, Omoda, OSCA, Panhard, SEV, Singer, Ultima, Venturi, ZAP.
+**Missing brands**, where we found no usable image: Brooke, Elva, Mastretta, MEV, Omoda, SEV, Singer, Ultima, ZAP.
 
-**Missing contours**: Aurus, BharatBenz, Borgward, Dartz, DeSoto, Elfin, Englon, Franklin, Gumpert, Haval, HSV, IC Bus, International, Italdesign, JAC, Kaiser, Keating, Laraki, Lister, Lobini, Luxgen, Mazzanti, Puritalia, Radical, Toyota Crown, Tucker, Wartburg, Zinoro.
+**Missing contours**: Aurus, Berkeley, BharatBenz, Borgward, Dartz, DeSoto, Elfin, Englon, Franklin, Gumpert, Haval, HSV, IC Bus, International, Italdesign, JAC, Kaiser, Keating, Lister, Lobini, Mazzanti, Toyota Crown, Tucker, Venturi, Wartburg.
+
+**Cleaner artwork**, where we only have a cut-out photo of a badge: Berkeley, Cisitalia, OSCA, Venturi.
 
 **Missing colour SVG**: run `npx car-logos list` and pick any brand without `svg`.
 
@@ -58,6 +61,7 @@ Most brands have a colour logo only as PNG and WebP. Turning one into a colour S
 
 - Use the brand's current logo, or the last one if the brand no longer exists.
 - Do not redesign, recolour or combine logos. Leave out slogans.
+- Emblem only. If the brand has an emblem, leave out the name next to it. Text that is part of the emblem stays, and brands that only have a wordmark keep it.
 - Slugs and font codepoints never change, because people link to them.
 - No bitmaps inside SVG files.
 - Never edit `dist`, it is generated.
